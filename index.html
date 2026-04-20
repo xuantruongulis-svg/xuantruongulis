@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Коллекция интерактивных игр</title>
+    <meta name="description" content="Откройте для себя коллекцию интерактивных игр с потрясающей графикой и плавным игровым процессом.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="overlay"></div>
+
+    <header>
+        <div class="nav-container" id="navContainer">
+            <!-- Будет заполнено через JS -->
+        </div>
+        <button class="next-btn" id="nextPageBtn" title="Следующая страница">
+            <svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+        </button>
+    </header>
+
+    <main id="contentArea">
+        <!-- Страница 1: Приветствие -->
+        <section class="page active" id="page1">
+            <div class="hero-wrapper">
+                <div class="hero-content glass-board">
+                    <h1 class="title">ДОБРО ПОЖАЛОВАТЬ!</h1>
+                    <p class="description">
+                        Готовы к игре "Угадай название по картинке"?
+                    </p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary" onclick="navigateTo(2)">Начать сейчас</button>
+                        <button class="btn btn-outline" onclick="navigateTo(2)">Правила игры</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="assets/images/hero.png" alt="Gaming Illustration">
+                </div>
+            </div>
+        </section>
+
+        <!-- Страница 2: Правила -->
+        <section class="page" id="page2">
+            <div class="glass-board">
+                <h1 class="title" style="text-align: center; margin-bottom: 2rem;">ПРАВИЛА ИГРЫ</h1>
+                <div class="rules-card" style="background: transparent; border: none; padding: 0; box-shadow: none;">
+                    <ul class="rules-list">
+                        <li>В каждой игре будет вопрос по картинке.</li>
+                        <li>Внимательно посмотрите на фото, чтобы угадать название животного.</li>
+                        <li>За каждый правильный ответ вы получите 1 подарок.</li>
+                        <li>Те, кто ответит неправильно, ничего не получат.</li>
+                    </ul>
+                </div>
+                <button class="btn btn-primary" style="margin-top: 3rem;" onclick="navigateTo(3)">Понятно, поехали!</button>
+            </div>
+        </section>
+
+        <!-- Игры с 1 по 10 -->
+        <section class="page" id="page3">
+            <div class="glass-board" style="padding: 1.5rem; margin-bottom: 1.5rem;"><h1 class="title" style="font-size: 2.2rem; margin-bottom: 0;">ИГРА №1</h1></div>
+            <div class="flashcard-container" id="flashcard1">
+                <div class="flashcard-inner">
+                    <div class="flashcard-front"><video id="gameVideo1" playsinline loop><source src="assets/videos/game1.mp4" type="video/mp4"></video></div>
+                    <div class="flashcard-back"><img src="assets/images/result_1.png" alt="R1"></div>
+                </div>
+            </div>
+            <div class="video-controls">
+                <button class="btn btn-outline" id="playBtn1">Play</button>
+                <button class="btn btn-outline" id="stopBtn1">Stop</button>
+            </div>
+            <button class="btn result-trigger">ПОКАЗАТЬ РЕЗУЛЬТАТ</button>
+        </section>
+
+        <section class="page" id="page4">
+            <div class="glass-board" style="padding: 1.5rem; margin-bottom: 1.5rem;"><h1 class="title" style="font-size: 2.2rem; margin-bottom: 0;">Найдите и покажите змею на фото</h1></div>
+            <div class="flashcard-container"><div class="flashcard-inner">
+                <div class="flashcard-front"><img src="assets/images/game2_question.png" alt="Q2"></div>
+                <div class="flashcard-back"><img src="assets/images/game2_answer.png" alt="A2"></div>
+            </div></div>
+            <button class="btn result-trigger">ПОКАЗАТЬ РЕЗУЛЬТАТ</button>
+        </section>
+
+        <section class="page" id="page5">
+            <div class="glass-board" style="padding: 1.5rem; margin-bottom: 1.5rem;"><h1 class="title" style="font-size: 2.2rem; margin-bottom: 0;">ИГРА №3</h1></div>
+            <div class="flashcard-container"><div class="flashcard-inner">
+                <div class="flashcard-front"><img src="assets/images/game3_question.jpg" alt="Q3"></div>
+                <div class="flashcard-back"><img src="assets/images/game3_answer.png" alt="A3"></div>
+            </div></div>
+            <button class="btn result-trigger">ПОКАЗАТЬ РЕЗУЛЬТАТ</button>
+        </section>
+
+        <section class="page" id="page6">
+            <div class="glass-board" style="padding: 1.5rem; margin-bottom: 1.5rem;"><h1 class="title" style="font-size: 2.2rem; margin-bottom: 0;">ИГРА №4</h1></div>
+            <div class="flashcard-container"><div class="flashcard-inner">
+                <div class="flashcard-front"><img src="assets/images/game4_question.jpg" alt="Q4"></div>
+                <div class="flashcard-back"><img src="assets/images/game4_answer.png" alt="A4"></div>
+            </div></div>
+            <button class="btn result-trigger">ПОКАЗАТЬ РЕЗУЛЬТАТ</button>
+        </section>
+
+        <section class="page" id="page7">
+            <div class="glass-board" style="padding: 1.5rem; margin-bottom: 1.5rem;"><h1 class="title" style="font-size: 2.2rem; margin-bottom: 0;">ИГРА №5</h1></div>
+            <div class="flashcard-container"><div class="flashcard-inner">
+                <div class="flashcard-front"><img src="assets/images/game5_question.jpg" alt="Q5"></div>
+                <div class="flashcard-back"><img src="assets/images/game5_answer.png" alt="A5"></div>
+            </div></div>
+            <button class="btn result-trigger">ПОКАЗАТЬ РЕЗУЛЬТАТ</button>
+        </section>
+
+        <section class="page" id="page8">
+            <div class="glass-board" style="padding: 1.5rem; margin-bottom: 1.5rem;"><h1 class="title" style="font-size: 2.2rem; margin-bottom: 0;">ИГРА №6</h1></div>
+            <div class="flashcard-container"><div class="flashcard-inner">
+                <div class="flashcard-front"><img src="assets/images/game6_question.jpg" alt="Q6"></div>
+                <div class="flashcard-back"><img src="assets/images/game6_answer.png" alt="A6"></div>
+            </div></div>
+            <button class="btn result-trigger">ПОКАЗАТЬ РЕЗУЛЬТАТ</button>
+        </section>
+
+        <section class="page" id="page9">
+            <div class="glass-board" style="padding: 1.5rem; margin-bottom: 1.5rem;"><h1 class="title" style="font-size: 2.2rem; margin-bottom: 0;">ИГРА №7</h1></div>
+            <div class="flashcard-container"><div class="flashcard-inner">
+                <div class="flashcard-front"><img src="assets/images/game7_question.jpg" alt="Q7"></div>
+                <div class="flashcard-back"><img src="assets/images/game7_answer.png" alt="A7"></div>
+            </div></div>
+            <button class="btn result-trigger">ПОКАЗАТЬ РЕЗУЛЬТАТ</button>
+        </section>
+
+        <section class="page" id="page10">
+            <div class="glass-board" style="padding: 1.5rem; margin-bottom: 1.5rem;"><h1 class="title" style="font-size: 2.2rem; margin-bottom: 0;">ИГРА №8</h1></div>
+            <div class="flashcard-container"><div class="flashcard-inner">
+                <div class="flashcard-front"><img src="assets/images/game8_question.jpg" alt="Q8"></div>
+                <div class="flashcard-back"><img src="assets/images/game8_answer.png" alt="A8"></div>
+            </div></div>
+            <button class="btn result-trigger">ПОКАЗАТЬ РЕЗУЛЬТАТ</button>
+        </section>
+
+        <section class="page" id="page11">
+            <div class="glass-board" style="padding: 1.5rem; margin-bottom: 1.5rem;"><h1 class="title" style="font-size: 2.2rem; margin-bottom: 0;">ИГРА №9</h1></div>
+            <div class="flashcard-container"><div class="flashcard-inner">
+                <div class="flashcard-front"><img src="assets/images/game9_question.png" alt="Q9"></div>
+                <div class="flashcard-back"><img src="assets/images/game9_answer.png" alt="A9"></div>
+            </div></div>
+            <button class="btn result-trigger">ПОКАЗАТЬ РЕЗУЛЬТАТ</button>
+        </section>
+
+        <section class="page" id="page12">
+            <div class="glass-board" style="padding: 1.5rem; margin-bottom: 1.5rem;"><h1 class="title" style="font-size: 2.2rem; margin-bottom: 0;">ИГРА №10</h1></div>
+            <div class="flashcard-container"><div class="flashcard-inner">
+                <div class="flashcard-front"><img src="assets/images/game10_question.png" alt="Q10"></div>
+                <div class="flashcard-back"><img src="assets/images/game10_answer.png" alt="A10"></div>
+            </div></div>
+            <button class="btn result-trigger">ПОКАЗАТЬ РЕЗУЛЬТАТ</button>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
